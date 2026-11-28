@@ -72,7 +72,7 @@ def main():
         try:
             df[date_col] = pd.to_datetime(df[date_col], format="ISO8601")
         except ValueError:
-            print(f"ISO8601 parse failed, falling back to mixed-format inference...")
+            print("ISO8601 parse failed, falling back to mixed-format inference...")
             df[date_col] = pd.to_datetime(df[date_col], format="mixed", dayfirst=True)
 
         df["datetime"] = df[date_col] + pd.to_timedelta(

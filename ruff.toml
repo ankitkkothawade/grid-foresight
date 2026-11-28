@@ -1,0 +1,6 @@
+target-version = "py39"
+
+[lint]
+# Pyflakes plus core pycodestyle errors: catches real bugs (unused/undefined
+# names, syntax issues) without forcing a style rewrite of existing code.
+select = ["E4", "E7", "E9", "F"]

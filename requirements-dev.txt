@@ -1,0 +1,7 @@
+# Offline pipeline scripts (Code/Grid_foresight_step1-3) and test tooling.
+# requirements.txt stays lean for the deployed Streamlit app.
+-r requirements.txt
+matplotlib
+statsmodels
+pytest
+ruff
