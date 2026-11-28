@@ -1,5 +1,7 @@
 # Grid Foresight
 
+[![CI](https://github.com/ankitkkothawade/grid-foresight/actions/workflows/ci.yml/badge.svg)](https://github.com/ankitkkothawade/grid-foresight/actions/workflows/ci.yml)
+
 **UK electricity demand forecasting, benchmarked directly against the grid operator's own forecast, with an LLM briefing layer that explains the numbers instead of just reporting them.**
 
 **[Live demo](https://grid-foresight-2hmlbndrwlmkeyz3kqxhwe.streamlit.app/)**
@@ -75,6 +77,16 @@ streamlit run Code/grid_foresight_app.py
 ```
 
 Data setup: download the historic demand year files from the [NESO Data Portal](https://www.neso.energy/data-portal/historic-demand-data) into `data/raw/`, then run `Code/grid_foresight_step1_data_pull.py` to build the combined, cleaned dataset the app reads.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+ruff check Code tests
+```
+
+The pytest suite (`tests/`) checks CSV loading, calendar and lag features, the MAPE metric, the walk-forward split (no training on future data), the seasonal-naive baseline, and the XGBoost predict step. GitHub Actions runs it, plus ruff, on every push and pull request (Python 3.9 and 3.11).
 
 ## Limitations & possible next steps
 
