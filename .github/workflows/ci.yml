@@ -10,12 +10,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 3.9 = the local development venv, 3.11 = the repo's devcontainer.
-        python-version: ["3.9", "3.11"]
+        # Matches the repo's devcontainer. (3.9, the old local venv, is EOL
+        # and no longer available on GitHub's current Ubuntu runners.)
+        python-version: ["3.11"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip

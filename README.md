@@ -86,7 +86,7 @@ pytest -v
 ruff check Code tests
 ```
 
-The pytest suite (`tests/`) checks CSV loading, calendar and lag features, the MAPE metric, the walk-forward split (no training on future data), the seasonal-naive baseline, and the XGBoost predict step. GitHub Actions runs it, plus ruff, on every push and pull request (Python 3.9 and 3.11).
+The pytest suite (`tests/`) checks CSV loading, calendar and lag features, the MAPE metric, the walk-forward split (no training on future data), the seasonal-naive baseline, and the XGBoost predict step. GitHub Actions runs it, plus ruff, on every push and pull request (Python 3.11).
 
 ## Limitations & possible next steps
 
